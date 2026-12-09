@@ -2,370 +2,312 @@
 const display = document.getElementById("display");
 const historyDisplay = document.getElementById("history");
 const angleModeDisplay = document.getElementById("angle-mode");
-const angleButton = document.querySelector('[data-action="angle"]');
-const controls = document.querySelector(".controls");
+const angleButton = document.getElementById("angle-button");
 
 let expression = "";
 let degrees = true;
 let justCalculated = false;
-let showingHistory = false;
 let history = [];
 
-// Mostrar expresión en pantalla
 function updateDisplay() {
-    display.value = expression || "0";
-    historyDisplay.textContent = expression || "";
+  display.textContent = expression || "0";
+  angleModeDisplay.textContent = degrees ? "DEG" : "RAD";
 }
 
-// Agregar valores
-function addValue(value) {
-    if (justCalculated && /[0-9.πe]/.test(value)) {
-        expression = "";
+function factorial(n) {
+  if (!Number.isInteger(n) || n < 0 || n > 170) {
+    throw new Error("Factorial no válido");
+  }
+
+  let result = 1;
+  for (let i = 2; i <= n; i++) result *= i;
+  return result;
+}
+
+function tokenize(input) {
+  const tokens = [];
+  const regex = /\s*(?:(\d*\.?\d+(?:e[+-]?\d+)?)|(sin|cos|tan|asin|acos|atan|sqrt|log|ln|abs|π|pi|e)|(.))/gi;
+  let match;
+
+  while ((match = regex.exec(input)) !== null) {
+    if (match[1]) tokens.push({ type: "number", value: Number(match[1]) });
+    else if (match[2]) {
+      const value = match[2].toLowerCase();
+      tokens.push({
+        type: value === "π" || value === "pi" || value === "e" ? "constant" : "function",
+        value
+      });
+    } else if (match[3]) {
+      tokens.push({ type: "symbol", value: match[3] });
     }
+  }
 
-    if (justCalculated && /[+\-*/^]/.test(value)) {
-        justCalculated = false;
-    } else if (justCalculated) {
-        expression = "";
-    }
-
-    justCalculated = false;
-    expression += value;
-    showingHistory = false;
-    updateDisplay();
+  return tokens;
 }
 
-// Limpiar
-function clearCalculator() {
-    expression = "";
-    justCalculated = false;
-    showingHistory = false;
-    updateDisplay();
-}
-
-// Borrar último carácter
-function deleteLast() {
-    if (justCalculated) {
-        clearCalculator();
-        return;
-    }
-
-    expression = expression.slice(0, -1);
-    updateDisplay();
-}
-
-// Cambiar grados y radianes
-function toggleAngle() {
-    degrees = !degrees;
-
-    const mode = degrees ? "DEG" : "RAD";
-
-    angleButton.textContent = mode;
-    angleModeDisplay.textContent = mode;
-}
-
-// Convertir números a radianes
-function toRadians(value) {
-    return degrees ? value * Math.PI / 180 : value;
-}
-
-// Factorial
-function factorial(number) {
-    if (!Number.isInteger(number) || number < 0 || number > 170) {
-        throw new Error("Factorial no válido");
-    }
-
-    let result = 1;
-
-    for (let i = 2; i <= number; i++) {
-        result *= i;
-    }
-
-    return result;
-}
-
-// Analizador matemático
 function calculateMath(input) {
+  const tokens = tokenize(input);
+  let position = 0;
 
-    const tokens = input.match(
-        /(?:\d+(?:\.\d*)?|\.\d+)|(?:sin|cos|tan|log|ln|sqrt)|[πe()+\-*/^!%]/g
-    );
+  function peek() {
+    return tokens[position];
+  }
 
-    if (!tokens || tokens.join("") !== input) {
-        throw new Error("Expresión no válida");
+  function consume(value) {
+    if (peek()?.value === value) {
+      position++;
+      return true;
+    }
+    return false;
+  }
+
+  function parseExpression() {
+    let value = parseTerm();
+
+    while (peek()?.value === "+" || peek()?.value === "-") {
+      const operator = tokens[position++].value;
+      const right = parseTerm();
+      value = operator === "+" ? value + right : value - right;
     }
 
-    let position = 0;
+    return value;
+  }
 
-    function peek() {
-        return tokens[position];
+  function parseTerm() {
+    let value = parsePower();
+
+    while (peek()?.value === "*" || peek()?.value === "/") {
+      const operator = tokens[position++].value;
+      const right = parsePower();
+
+      if (operator === "/" && right === 0) {
+        throw new Error("No se puede dividir entre cero");
+      }
+
+      value = operator === "*" ? value * right : value / right;
     }
 
-    function consume() {
-        return tokens[position++];
+    return value;
+  }
+
+  function parsePower() {
+    let value = parseUnary();
+
+    if (consume("^")) {
+      value = Math.pow(value, parsePower());
     }
 
-    function expression() {
-        let result = term();
+    return value;
+  }
 
-        while (peek() === "+" || peek() === "-") {
-            const operator = consume();
-            const right = term();
+  function parseUnary() {
+    if (consume("+")) return parseUnary();
+    if (consume("-")) return -parseUnary();
+    return parsePostfix();
+  }
 
-            result = operator === "+"
-                ? result + right
-                : result - right;
-        }
+  function parsePostfix() {
+    let value = parsePrimary();
 
-        return result;
+    while (true) {
+      if (consume("!")) {
+        value = factorial(value);
+      } else if (consume("%")) {
+        value /= 100;
+      } else {
+        break;
+      }
     }
 
-    function term() {
-        let result = unary();
+    return value;
+  }
 
-        while (peek() === "*" || peek() === "/") {
-            const operator = consume();
-            const right = unary();
+  function parsePrimary() {
+    const token = peek();
 
-            if (operator === "/" && right === 0) {
-                throw new Error("División entre cero");
-            }
+    if (!token) throw new Error("Expresión incompleta");
 
-            result = operator === "*"
-                ? result * right
-                : result / right;
-        }
-
-        return result;
+    if (consume("(")) {
+      const value = parseExpression();
+      if (!consume(")")) throw new Error("Falta cerrar paréntesis");
+      return value;
     }
 
-    function unary() {
-        if (peek() === "+") {
-            consume();
-            return unary();
-        }
-
-        if (peek() === "-") {
-            consume();
-            return -unary();
-        }
-
-        return power();
+    if (token.type === "number") {
+      position++;
+      return token.value;
     }
 
-    function power() {
-        let result = primary();
-
-        if (peek() === "^") {
-            consume();
-            result = Math.pow(result, unary());
-        }
-
-        return result;
+    if (token.type === "constant") {
+      position++;
+      return token.value === "e" ? Math.E : Math.PI;
     }
 
-    function primary() {
-        let result;
-        const token = consume();
+    if (token.type === "function") {
+      position++;
+      const name = token.value;
 
-        if (token === undefined) {
-            throw new Error("Expresión incompleta");
-        }
+      if (!consume("(")) throw new Error("Falta abrir paréntesis");
 
-        if (token === "(") {
-            result = expression();
+      const value = parseExpression();
 
-            if (consume() !== ")") {
-                throw new Error("Faltan paréntesis");
-            }
+      if (!consume(")")) throw new Error("Falta cerrar paréntesis");
 
-        } else if (!isNaN(Number(token)) && token !== "") {
-            result = Number(token);
+      const angle = degrees ? Math.PI / 180 : 1;
 
-        } else if (token === "π") {
-            result = Math.PI;
-
-        } else if (token === "e") {
-            result = Math.E;
-
-        } else if (
-            ["sin", "cos", "tan", "log", "ln", "sqrt"].includes(token)
-        ) {
-            if (consume() !== "(") {
-                throw new Error("Falta abrir paréntesis");
-            }
-
-            const value = expression();
-
-            if (consume() !== ")") {
-                throw new Error("Falta cerrar paréntesis");
-            }
-
-            switch (token) {
-                case "sin":
-                    result = Math.sin(toRadians(value));
-                    break;
-
-                case "cos":
-                    result = Math.cos(toRadians(value));
-                    break;
-
-                case "tan":
-                    if (degrees && Math.abs(value % 180) === 90) {
-                        throw new Error("Tangente indefinida");
-                    }
-                    result = Math.tan(toRadians(value));
-                    break;
-
-                case "log":
-                    if (value <= 0) throw new Error("Logaritmo no válido");
-                    result = Math.log10(value);
-                    break;
-
-                case "ln":
-                    if (value <= 0) throw new Error("Logaritmo no válido");
-                    result = Math.log(value);
-                    break;
-
-                case "sqrt":
-                    if (value < 0) throw new Error("Raíz no válida");
-                    result = Math.sqrt(value);
-                    break;
-            }
-
-        } else {
-            throw new Error("Operación no válida");
-        }
-
-        while (peek() === "!" || peek() === "%") {
-            const operator = consume();
-
-            if (operator === "!") {
-                result = factorial(result);
-            } else {
-                result /= 100;
-            }
-        }
-
-        if (!Number.isFinite(result)) {
-            throw new Error("Resultado no válido");
-        }
-
-        return result;
+      switch (name) {
+        case "sin": return Math.sin(value * angle);
+        case "cos": return Math.cos(value * angle);
+        case "tan":
+          if (Math.abs(Math.cos(value * angle)) < 1e-12) {
+            throw new Error("Tangente no definida");
+          }
+          return Math.tan(value * angle);
+        case "asin":
+          if (value < -1 || value > 1) throw new Error("Dominio no válido");
+          return Math.asin(value) / angle;
+        case "acos":
+          if (value < -1 || value > 1) throw new Error("Dominio no válido");
+          return Math.acos(value) / angle;
+        case "atan": return Math.atan(value) / angle;
+        case "sqrt":
+          if (value < 0) throw new Error("Raíz no válida");
+          return Math.sqrt(value);
+        case "log":
+          if (value <= 0) throw new Error("Logaritmo no válido");
+          return Math.log10(value);
+        case "ln":
+          if (value <= 0) throw new Error("Logaritmo no válido");
+          return Math.log(value);
+        case "abs": return Math.abs(value);
+      }
     }
 
-    const result = expression();
+    throw new Error("Operación no válida");
+  }
 
-    if (position !== tokens.length) {
-        throw new Error("Expresión incompleta");
-    }
+  const result = parseExpression();
 
-    return result;
+  if (position !== tokens.length || !Number.isFinite(result)) {
+    throw new Error("Expresión no válida");
+  }
+
+  return result;
 }
 
-// Resolver operación
+function formatNumber(number) {
+  if (Math.abs(number) < 1e-12) number = 0;
+  return Number(number.toPrecision(12)).toString();
+}
+
 function calculate() {
-    if (!expression) return;
+  if (!expression) return;
 
-    try {
-        const original = expression;
-        const result = calculateMath(expression);
+  try {
+    const original = expression;
+    const result = calculateMath(expression);
+    const formatted = formatNumber(result);
 
-        const formatted = Number(result.toPrecision(12));
+    history.unshift(`${original} = ${formatted}`);
+    history = history.slice(0, 10);
 
-        history.unshift({
-            expression: original,
-            result: formatted
-        });
-
-        history = history.slice(0, 10);
-
-        expression = String(formatted);
-        justCalculated = true;
-        showingHistory = false;
-
-        updateDisplay();
-
-    } catch (error) {
-        display.value = "ERROR";
-        historyDisplay.textContent = error.message;
-        expression = "";
-        justCalculated = true;
-    }
-}
-
-// Porcentaje
-function percentage() {
-    if (!expression || justCalculated) return;
-
-    expression += "%";
+    historyDisplay.textContent = history[0];
+    expression = formatted;
+    justCalculated = true;
     updateDisplay();
+  } catch (error) {
+    display.textContent = error.message || "Error";
+    justCalculated = true;
+  }
 }
 
-// Mostrar historial
+function addValue(value) {
+  if (justCalculated) {
+    if ("0123456789.(".includes(value) || value === "π" || value === "e") {
+      expression = "";
+    }
+    justCalculated = false;
+  }
+
+  if (expression === "0" && /^[0-9]$/.test(value)) {
+    expression = value;
+  } else {
+    expression += value;
+  }
+
+  updateDisplay();
+}
+
+function clearAll() {
+  expression = "";
+  justCalculated = false;
+  updateDisplay();
+}
+
+function deleteLast() {
+  if (justCalculated) {
+    clearAll();
+    return;
+  }
+
+  expression = expression.slice(0, -1);
+  updateDisplay();
+}
+
+function toggleAngle() {
+  degrees = !degrees;
+  updateDisplay();
+}
+
 function showHistory() {
-    showingHistory = !showingHistory;
+  if (!history.length) {
+    historyDisplay.textContent = "Sin operaciones todavía";
+    return;
+  }
 
-    if (showingHistory) {
-        if (history.length === 0) {
-            historyDisplay.textContent = "SIN OPERACIONES";
-        } else {
-            historyDisplay.textContent = history
-                .slice(0, 3)
-                .map(item => `${item.expression} = ${item.result}`)
-                .join(" | ");
-        }
-    } else {
-        updateDisplay();
-    }
+  historyDisplay.textContent = history.join(" | ");
 }
 
-// Copiar resultado
 async function copyResult() {
-    try {
-        await navigator.clipboard.writeText(display.value);
-        historyDisplay.textContent = "¡RESULTADO COPIADO!";
-    } catch {
-        historyDisplay.textContent = "NO SE PUDO COPIAR";
-    }
+  try {
+    await navigator.clipboard.writeText(display.textContent);
+    historyDisplay.textContent = "Resultado copiado";
+  } catch {
+    historyDisplay.textContent = "No se pudo copiar";
+  }
 }
 
-// Botones
-controls.addEventListener("click", (event) => {
-    const button = event.target.closest("button");
+document.querySelector(".keypad").addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
 
-    if (!button) return;
+  const action = button.dataset.action;
+  const value = button.dataset.value;
 
-    const action = button.dataset.action;
-    const value = button.dataset.value;
-
-    if (action === "clear") clearCalculator();
-    else if (action === "delete") deleteLast();
-    else if (action === "equals") calculate();
-    else if (action === "angle") toggleAngle();
-    else if (action === "history") showHistory();
-    else if (action === "copy") copyResult();
-    else if (action === "percent") percentage();
-    else if (value !== undefined) addValue(value);
+  if (action === "clear") clearAll();
+  else if (action === "delete") deleteLast();
+  else if (action === "calculate") calculate();
+  else if (action === "toggle-angle") toggleAngle();
+  else if (action === "show-history") showHistory();
+  else if (action === "copy") copyResult();
+  else if (value !== undefined) addValue(value);
 });
 
-// Teclado
 document.addEventListener("keydown", (event) => {
-    const key = event.key;
+  const key = event.key;
 
-    if (/^[0-9.]$/.test(key)) {
-        addValue(key);
-    } else if (["+", "-", "*", "/", "^", "(", ")", "!", "%"].includes(key)) {
-        addValue(key);
-    } else if (key === "Enter" || key === "=") {
-        event.preventDefault();
-        calculate();
-    } else if (key === "Backspace") {
-        deleteLast();
-    } else if (key === "Escape") {
-        clearCalculator();
-    }
+  if (/^[0-9.]$/.test(key)) {
+    addValue(key);
+  } else if (["+", "-", "*", "/", "^", "(", ")", "%", "!"].includes(key)) {
+    addValue(key);
+  } else if (key === "Enter" || key === "=") {
+    event.preventDefault();
+    calculate();
+  } else if (key === "Backspace") {
+    deleteLast();
+  } else if (key === "Escape") {
+    clearAll();
+  }
 });
 
-// Iniciar calculadora
 updateDisplay();
