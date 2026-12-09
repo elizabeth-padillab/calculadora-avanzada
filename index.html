@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora científica con temática Minecraft.">
+    <title>CraftCalculator | Minecraft</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="game-container">
+
+        <header class="header">
+            <h1>⛏ CRAFT CALCULATOR</h1>
+            <p>Calculadora científica - Overworld Edition</p>
+        </header>
+
+        <section class="calculator">
+
+            <div class="screen">
+                <div class="screen-label">CALCULADORA</div>
+                <div id="history"></div>
+                <input type="text" id="display" value="0" readonly>
+                <div class="screen-footer">
+                    <span id="angle-mode">DEG</span>
+                    <span>● ONLINE</span>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button data-action="angle">DEG</button>
+                <button data-action="history">HISTORIAL</button>
+                <button data-action="copy">COPIAR</button>
+                <button data-action="clear">AC</button>
+
+                <button data-value="sin(">sin</button>
+                <button data-value="cos(">cos</button>
+                <button data-value="tan(">tan</button>
+                <button data-value="(">(</button>
+                <button data-value=")">)</button>
+
+                <button data-value="log(">log</button>
+                <button data-value="ln(">ln</button>
+                <button data-value="sqrt(">√</button>
+                <button data-value="^">xʸ</button>
+                <button data-value="!">x!</button>
+
+                <button data-value="π">π</button>
+                <button data-value="e">e</button>
+                <button data-value="/">÷</button>
+                <button data-value="*">×</button>
+                <button data-action="delete">⌫</button>
+
+                <button data-value="7">7</button>
+                <button data-value="8">8</button>
+                <button data-value="9">9</button>
+                <button data-value="-">−</button>
+                <button data-value="+">+</button>
+
+                <button data-value="4">4</button>
+                <button data-value="5">5</button>
+                <button data-value="6">6</button>
+                <button data-value="1">1</button>
+                <button data-value="2">2</button>
+
+                <button data-value="3">3</button>
+                <button data-value="0">0</button>
+                <button data-value=".">.</button>
+                <button data-action="percent">%</button>
+                <button data-action="equals" class="equals">=</button>
+            </div>
+
+            <div class="calculator-footer">
+                <span>⚒ BUILT IN THE OVERWORLD</span>
+            </div>
+
+        </section>
+
+        <footer>
+            CRAFT YOUR CALCULATIONS
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
