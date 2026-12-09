@@ -1,16 +1,16 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 :root {
-    --grass: #65a832;
-    --grass-dark: #376d22;
-    --dirt: #80502e;
-    --wood: #a87542;
-    --stone: #858585;
-    --stone-dark: #555555;
-    --screen: #17291c;
-    --green: #79d34b;
-    --text: #f5f0d7;
+    --pink: #f4c6d8;
+    --pink-dark: #d991b1;
+    --lavender: #ddd3f5;
+    --lavender-dark: #a997d0;
+    --mint: #ccebd8;
+    --mint-dark: #80b99a;
+    --cream: #fffaf2;
+    --text: #81758e;
+    --background: #edf5e9;
 }
 
 * {
@@ -21,194 +21,275 @@
 
 body {
     min-height: 100vh;
+    padding: 35px 15px;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 30px 15px;
-    font-family: 'Press Start 2P', monospace;
-    background-color: #7dbbdf;
+    background-color: var(--background);
     background-image:
-        linear-gradient(0deg, rgba(0,0,0,.12), transparent 50%),
-        repeating-linear-gradient(
-            0deg,
-            transparent 0px,
-            transparent 45px,
-            rgba(255,255,255,.06) 46px,
-            transparent 48px
-        );
+        linear-gradient(45deg, #e2eddd 25%, transparent 25%),
+        linear-gradient(-45deg, #e2eddd 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2eddd 75%),
+        linear-gradient(-45deg, transparent 75%, #e2eddd 75%);
+    background-size: 35px 35px;
+    font-family: 'Nunito', sans-serif;
     color: var(--text);
 }
 
-.game-container {
+.app {
     width: 100%;
-    max-width: 550px;
-    text-align: center;
+    max-width: 430px;
 }
 
 .header {
-    margin-bottom: 28px;
-    text-shadow: 3px 3px #34531f;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.pixel-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    display: grid;
+    place-items: center;
+    background: var(--pink);
+    color: white;
+    border: 4px solid white;
+    box-shadow: 4px 4px 0 #d5c1d4;
+    font-size: 25px;
 }
 
 .header h1 {
-    font-size: 19px;
-    line-height: 2;
-    color: #fff2a5;
+    font-size: 29px;
+    font-weight: 900;
+    color: #b67f9e;
 }
 
 .header p {
-    margin-top: 10px;
-    font-size: 8px;
-    line-height: 2;
-    color: white;
+    margin-top: 6px;
+    font-size: 13px;
+    color: #a695a8;
+}
+
+.pixel-decoration {
+    margin-top: 12px;
+    color: #c5a9d9;
+    font-size: 14px;
+    letter-spacing: 8px;
 }
 
 .calculator {
     padding: 18px;
-    background: var(--dirt);
-    border: 6px solid #57391f;
+    background: var(--cream);
+    border: 3px solid white;
+    border-radius: 20px;
     box-shadow:
-        0 8px 0 #3e2a1b,
-        0 15px 25px rgba(0,0,0,.35);
+        0 7px 0 #d9cbdc,
+        0 13px 30px rgba(145, 120, 150, 0.13);
+}
+
+.calculator-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    font-weight: 900;
+    color: #b18da9;
+    margin-bottom: 14px;
+}
+
+.online {
+    color: #86b99b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.online i {
+    width: 7px;
+    height: 7px;
+    background: #8ccba6;
+    border-radius: 50%;
 }
 
 .screen {
-    padding: 18px;
-    background: var(--screen);
-    border: 5px solid #382c1f;
-    box-shadow: inset 0 0 0 3px #29432b;
+    min-height: 115px;
+    padding: 16px;
+    background: #f4edf8;
+    border: 2px solid #e7d9ee;
+    border-radius: 13px;
+    margin-bottom: 20px;
     text-align: right;
-    margin-bottom: 18px;
+    box-shadow: inset 0 3px 7px rgba(140, 110, 150, .07);
 }
 
-.screen-label {
-    text-align: left;
-    font-size: 8px;
-    color: #91bd76;
-    margin-bottom: 15px;
+.screen-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-weight: 900;
+    color: #b29ebd;
 }
 
 #history {
-    min-height: 18px;
-    font-size: 9px;
-    color: #9eaf91;
+    min-height: 20px;
+    margin-top: 10px;
+    font-size: 11px;
+    color: #ae9bb8;
     overflow-wrap: anywhere;
 }
 
 #display {
     width: 100%;
-    min-width: 0;
-    background: transparent;
     border: none;
     outline: none;
+    background: transparent;
+    color: #867397;
     text-align: right;
-    color: var(--green);
-    font-family: 'Press Start 2P', monospace;
-    font-size: 19px;
-    padding: 12px 0;
+    font-size: 31px;
+    font-weight: 900;
+    margin-top: 5px;
 }
 
-.screen-footer {
+.section-title {
+    margin: 17px 0 10px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #b08aa8;
     display: flex;
-    justify-content: space-between;
-    font-size: 7px;
-    color: #8bbf72;
-    margin-top: 8px;
+    gap: 7px;
+    align-items: center;
 }
 
-.controls {
+.section-title span {
+    color: #d3a6c4;
+}
+
+.scientific-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 8px;
+    gap: 7px;
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 9px;
 }
 
 button {
     min-width: 0;
-    min-height: 55px;
-    border: 3px solid #514a3c;
-    border-right-color: #29251e;
-    border-bottom-color: #29251e;
-    background: var(--stone);
-    color: white;
-    font-family: 'Press Start 2P', monospace;
-    font-size: 10px;
-    padding: 5px;
+    height: 49px;
+    border: none;
+    border-radius: 10px;
+    background: #f5e5ee;
+    color: #987b96;
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 900;
     cursor: pointer;
-    box-shadow: inset 3px 3px rgba(255,255,255,.15);
-    transition: .1s;
+    box-shadow: 0 4px 0 #e5ccdb;
+    transition: .15s;
 }
 
 button:hover {
-    filter: brightness(1.2);
+    filter: brightness(.97);
     transform: translateY(-2px);
 }
 
 button:active {
-    border: 3px solid #29251e;
-    transform: translateY(2px);
+    transform: translateY(3px);
     box-shadow: none;
 }
 
-button[data-action="angle"],
-button[data-action="history"],
-button[data-action="copy"] {
-    background: #557e42;
+.scientific-grid button {
+    height: 39px;
+    font-size: 11px;
+    background: var(--lavender);
+    color: #8574a7;
+    box-shadow: 0 3px 0 #c5b8e2;
 }
 
-button[data-action="clear"],
-button[data-action="delete"] {
-    background: #a44737;
+.main-grid button {
+    background: #f9e8ee;
 }
 
-button[data-value="+"],
-button[data-value="-"],
-button[data-value="*"],
-button[data-value="/"],
-button[data-value="^"] {
-    background: #a87542;
+.main-grid .operator {
+    background: var(--lavender);
+    color: #8270a8;
+    box-shadow: 0 4px 0 #c5b8e2;
 }
 
-button.equals {
-    background: #4b9b39;
-    border-color: #a3d77a;
-    color: #fff9c8;
+.main-grid .clear {
+    background: var(--pink);
+    color: #a65e83;
+    box-shadow: 0 4px 0 #dfadc4;
 }
 
-.calculator-footer {
-    margin-top: 18px;
-    padding: 12px;
-    background: #51351f;
-    font-size: 7px;
-    color: #e6c28e;
+.main-grid .delete {
+    background: #f5d8df;
+    color: #a96e83;
+}
+
+.main-grid .equals {
+    background: var(--mint);
+    color: #548b70;
+    box-shadow: 0 4px 0 #a8d3b8;
+}
+
+.main-grid .zero {
+    grid-column: span 2;
+}
+
+.calculator-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 13px;
+    border-top: 1px dashed #e4d3df;
+    font-size: 9px;
+    font-weight: 900;
+    color: #b69caf;
 }
 
 footer {
+    text-align: center;
     margin-top: 25px;
-    font-size: 8px;
-    color: white;
-    text-shadow: 2px 2px #34531f;
-    line-height: 2;
+    font-size: 10px;
+    font-weight: 900;
+    color: #a99bb0;
 }
 
-@media (max-width: 420px) {
-    .header h1 {
-        font-size: 13px;
-    }
+footer span {
+    color: #d99fbe;
+}
 
+@media (max-width: 390px) {
     .calculator {
-        padding: 10px;
+        padding: 12px;
     }
 
-    .controls {
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .scientific-grid {
         gap: 5px;
     }
 
+    .scientific-grid button {
+        font-size: 9px;
+    }
+
+    .main-grid {
+        gap: 7px;
+    }
+
     button {
-        min-height: 48px;
-        font-size: 8px;
+        height: 45px;
     }
 
     #display {
-        font-size: 14px;
+        font-size: 25px;
     }
 }
