@@ -1,0 +1,214 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:root {
+    --grass: #65a832;
+    --grass-dark: #376d22;
+    --dirt: #80502e;
+    --wood: #a87542;
+    --stone: #858585;
+    --stone-dark: #555555;
+    --screen: #17291c;
+    --green: #79d34b;
+    --text: #f5f0d7;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    font-family: 'Press Start 2P', monospace;
+    background-color: #7dbbdf;
+    background-image:
+        linear-gradient(0deg, rgba(0,0,0,.12), transparent 50%),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 45px,
+            rgba(255,255,255,.06) 46px,
+            transparent 48px
+        );
+    color: var(--text);
+}
+
+.game-container {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+}
+
+.header {
+    margin-bottom: 28px;
+    text-shadow: 3px 3px #34531f;
+}
+
+.header h1 {
+    font-size: 19px;
+    line-height: 2;
+    color: #fff2a5;
+}
+
+.header p {
+    margin-top: 10px;
+    font-size: 8px;
+    line-height: 2;
+    color: white;
+}
+
+.calculator {
+    padding: 18px;
+    background: var(--dirt);
+    border: 6px solid #57391f;
+    box-shadow:
+        0 8px 0 #3e2a1b,
+        0 15px 25px rgba(0,0,0,.35);
+}
+
+.screen {
+    padding: 18px;
+    background: var(--screen);
+    border: 5px solid #382c1f;
+    box-shadow: inset 0 0 0 3px #29432b;
+    text-align: right;
+    margin-bottom: 18px;
+}
+
+.screen-label {
+    text-align: left;
+    font-size: 8px;
+    color: #91bd76;
+    margin-bottom: 15px;
+}
+
+#history {
+    min-height: 18px;
+    font-size: 9px;
+    color: #9eaf91;
+    overflow-wrap: anywhere;
+}
+
+#display {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    text-align: right;
+    color: var(--green);
+    font-family: 'Press Start 2P', monospace;
+    font-size: 19px;
+    padding: 12px 0;
+}
+
+.screen-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 7px;
+    color: #8bbf72;
+    margin-top: 8px;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+button {
+    min-width: 0;
+    min-height: 55px;
+    border: 3px solid #514a3c;
+    border-right-color: #29251e;
+    border-bottom-color: #29251e;
+    background: var(--stone);
+    color: white;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    padding: 5px;
+    cursor: pointer;
+    box-shadow: inset 3px 3px rgba(255,255,255,.15);
+    transition: .1s;
+}
+
+button:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+button:active {
+    border: 3px solid #29251e;
+    transform: translateY(2px);
+    box-shadow: none;
+}
+
+button[data-action="angle"],
+button[data-action="history"],
+button[data-action="copy"] {
+    background: #557e42;
+}
+
+button[data-action="clear"],
+button[data-action="delete"] {
+    background: #a44737;
+}
+
+button[data-value="+"],
+button[data-value="-"],
+button[data-value="*"],
+button[data-value="/"],
+button[data-value="^"] {
+    background: #a87542;
+}
+
+button.equals {
+    background: #4b9b39;
+    border-color: #a3d77a;
+    color: #fff9c8;
+}
+
+.calculator-footer {
+    margin-top: 18px;
+    padding: 12px;
+    background: #51351f;
+    font-size: 7px;
+    color: #e6c28e;
+}
+
+footer {
+    margin-top: 25px;
+    font-size: 8px;
+    color: white;
+    text-shadow: 2px 2px #34531f;
+    line-height: 2;
+}
+
+@media (max-width: 420px) {
+    .header h1 {
+        font-size: 13px;
+    }
+
+    .calculator {
+        padding: 10px;
+    }
+
+    .controls {
+        gap: 5px;
+    }
+
+    button {
+        min-height: 48px;
+        font-size: 8px;
+    }
+
+    #display {
+        font-size: 14px;
+    }
+}
