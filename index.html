@@ -2,115 +2,128 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Calculadora científica con estética pastel inspirada en Minecraft.">
-    <title>Craft Calculator ♡</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Científica</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<main class="app">
+  <main class="app">
 
     <header class="header">
-        <div class="pixel-icon">✿</div>
-        <h1>Craft Calculator</h1>
-        <p>Un mundo de números y posibilidades</p>
-        <div class="pixel-decoration">✦ ◇ ✦ ◇ ✦</div>
+      <div>
+        <span class="subtitle">MATH STUDIO</span>
+        <h1>Calculadora científica</h1>
+        <p>Un espacio para explorar las matemáticas.</p>
+      </div>
+      <div class="header-icon">✿</div>
     </header>
 
     <section class="calculator">
 
-        <div class="calculator-top">
-            <span>✿ SCIENTIFIC MODE</span>
-            <span class="online"><i></i> ONLINE</span>
+      <div class="calculator-header">
+        <span>SCIENTIFIC MODE</span>
+        <div class="status">
+          <span class="status-dot"></span>
+          SISTEMA ACTIVO
         </div>
+      </div>
 
-        <div class="screen">
-            <div class="screen-info">
-                <span>RESULTADO</span>
-                <span id="angle-mode">DEG</span>
-            </div>
-
-            <div id="history"></div>
-            <input type="text" id="display" value="0" readonly>
+      <div class="screen">
+        <div class="screen-top">
+          <span id="angle-mode">DEG</span>
+          <span id="history">Historial de operaciones</span>
         </div>
+        <div id="display">0</div>
+        <div class="screen-label">RESULTADO</div>
+      </div>
 
-        <div class="controls">
+      <div class="toolbar">
+        <button data-action="toggle-angle" id="angle-button">DEG / RAD</button>
+        <button data-action="show-history">◷ Historial</button>
+        <button data-action="copy">▢ Copiar</button>
+      </div>
 
-            <div class="section-title">
-                <span>✧</span> FUNCIONES CIENTÍFICAS
-            </div>
+      <div class="keypad">
 
-            <div class="scientific-grid">
-                <button data-value="sin(">sin</button>
-                <button data-value="cos(">cos</button>
-                <button data-value="tan(">tan</button>
-                <button data-value="log(">log</button>
-                <button data-value="ln(">ln</button>
+        <section class="scientific-panel">
+          <div class="panel-heading">
+            <span>FUNCIONES CIENTÍFICAS</span>
+            <span>01 — 20</span>
+          </div>
 
-                <button data-value="sqrt(">√</button>
-                <button data-value="^">xʸ</button>
-                <button data-value="!">x!</button>
-                <button data-value="π">π</button>
-                <button data-value="e">e</button>
+          <div class="scientific-grid">
+            <button data-value="sin(">sin</button>
+            <button data-value="cos(">cos</button>
+            <button data-value="tan(">tan</button>
+            <button data-value="log(">log</button>
+            <button data-value="ln(">ln</button>
 
-                <button data-value="("> ( </button>
-                <button data-value=")"> ) </button>
-                <button data-action="angle">DEG/RAD</button>
-                <button data-action="history">HISTORIAL</button>
-                <button data-action="copy">COPIAR</button>
-            </div>
+            <button data-value="asin(">sin⁻¹</button>
+            <button data-value="acos(">cos⁻¹</button>
+            <button data-value="atan(">tan⁻¹</button>
+            <button data-value="sqrt(">√</button>
+            <button data-value="^">xʸ</button>
 
-            <div class="section-title">
-                <span>✧</span> OPERACIONES
-            </div>
+            <button data-value="π">π</button>
+            <button data-value="e">e</button>
+            <button data-value="!">n!</button>
+            <button data-value="^2">x²</button>
+            <button data-value="^3">x³</button>
 
-            <div class="main-grid">
+            <button data-value="(">(</button>
+            <button data-value=")">)</button>
+            <button data-value="%">%</button>
+            <button data-value="abs(">abs</button>
+            <button data-value="1/(">1/x</button>
+          </div>
+        </section>
 
-                <button class="clear" data-action="clear">AC</button>
-                <button class="delete" data-action="delete">⌫</button>
-                <button class="operator" data-action="percent">%</button>
-                <button class="operator" data-value="/">÷</button>
+        <section class="number-panel">
+          <div class="panel-heading">
+            <span>OPERACIONES</span>
+            <span>02 — 20</span>
+          </div>
 
-                <button data-value="7">7</button>
-                <button data-value="8">8</button>
-                <button data-value="9">9</button>
-                <button class="operator" data-value="*">×</button>
+          <div class="main-grid">
+            <button class="clear" data-action="clear">AC</button>
+            <button class="delete" data-action="delete">⌫</button>
+            <button class="operator" data-value="/">÷</button>
+            <button class="operator" data-value="*">×</button>
 
-                <button data-value="4">4</button>
-                <button data-value="5">5</button>
-                <button data-value="6">6</button>
-                <button class="operator" data-value="-">−</button>
+            <button data-value="7">7</button>
+            <button data-value="8">8</button>
+            <button data-value="9">9</button>
+            <button class="operator" data-value="-">−</button>
 
-                <button data-value="1">1</button>
-                <button data-value="2">2</button>
-                <button data-value="3">3</button>
-                <button class="operator" data-value="+">+</button>
+            <button data-value="4">4</button>
+            <button data-value="5">5</button>
+            <button data-value="6">6</button>
+            <button class="operator" data-value="+">+</button>
 
-                <button class="zero" data-value="0">0</button>
-                <button data-value=".">.</button>
-                <button class="equals" data-action="equals">=</button>
+            <button data-value="1">1</button>
+            <button data-value="2">2</button>
+            <button data-value="3">3</button>
+            <button class="equals" data-action="calculate">=</button>
 
-            </div>
+            <button class="zero" data-value="0">0</button>
+            <button data-value=".">.</button>
+            <button data-value="00">00</button>
+          </div>
+        </section>
 
-        </div>
+      </div>
 
-        <div class="calculator-bottom">
-            <span>♡ MADE WITH PIXELS</span>
-            <span>OVERWORLD EDITION</span>
-        </div>
+      <footer class="calculator-footer">
+        <span>PRECISIÓN MATEMÁTICA</span>
+        <span>✿ MATH STUDIO</span>
+      </footer>
 
     </section>
 
-    <footer>
-        <span>✿</span> CRAFT YOUR OWN RESULTS <span>✿</span>
-    </footer>
+  </main>
 
-</main>
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
